@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Futuristic Digital Clock</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Courier New', Courier, monospace;
+      color: #00ffcc;
+      animation: pulseBG 10s infinite alternate;
+    }
+
+    #clock {
+      font-size: 5em;
+      text-shadow: 0 0 20px #00ffcc, 0 0 40px #00ffcc;
+    }
+
+    #date {
+      font-size: 1.5em;
+      margin-top: 10px;
+      color: #ffffffcc;
+      text-shadow: 0 0 5px #ffffff;
+    }
+
+    @keyframes pulseBG {
+      0% { background-position: left top; }
+      100% { background-position: right bottom; }
+    }
+  </style>
+</head>
+<body>
+  <div id="clock">00:00:00</div>
+  <div id="date">Loading date...</div>
+
+  <!-- Tick Sound -->
+  <audio id="tickSound" src="https://www.soundjay.com/clock/sounds/clock-ticking-1.mp3" preload="auto"></audio>
+
+  <script>
+    const tickSound = document.getElementById('tickSound');
+
+    function updateClock() {
+      const now = new Date();
+[29/08, 23:23] ChatGPT: const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const secs = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `hrs:{mins}:${secs}`;
+
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+
+      tickSound.currentTime = 0;
+      tickSound.play();
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
